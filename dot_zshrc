@@ -1,0 +1,85 @@
+# Shared by macOS and Linux/WSL. Every tool is optional: it is only set up when
+# it is installed. Machine-specific settings and secrets go in ~/.zshrc.local.
+
+# --- PATH ---------------------------------------------------------------------
+typeset -U path PATH fpath
+
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [[ -x $brew ]]; then
+    eval "$($brew shellenv)"
+    break
+  fi
+done
+unset brew
+
+if [[ $OSTYPE == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+  export CLICOLOR=1
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
+
+# (N/) drops the entries that do not exist.
+path=(
+  $HOME/.local/bin(N/)
+  $HOME/bin(N/)
+  $PNPM_HOME/bin(N/)
+  $HOME/.local/share/fnm(N/)
+  "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"(N/)
+  $path
+)
+
+(( $+commands[fnm] )) && eval "$(fnm env --shell zsh)"
+
+# --- Environment --------------------------------------------------------------
+export EDITOR=vi
+export VISUAL=vi
+
+# systemd's ssh-agent. Leaves macOS's own agent and forwarded agents alone.
+if [[ -z $SSH_AUTH_SOCK && -S $XDG_RUNTIME_DIR/openssh_agent ]]; then
+  export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/openssh_agent
+fi
+
+# --- History ------------------------------------------------------------------
+HISTFILE=$HOME/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE INC_APPEND_HISTORY
+
+# --- Keys ---------------------------------------------------------------------
+# Explicit, because zsh picks vi mode by itself when EDITOR contains "vi".
+bindkey -e
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+
+# --- Completion ---------------------------------------------------------------
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# --- Aliases ------------------------------------------------------------------
+if (( $+commands[dircolors] )); then
+  eval "$(dircolors -b)"
+  alias ls='ls --color=auto'
+fi
+alias grep='grep --color=auto'
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+[[ -x /usr/bin/lesspipe ]] && eval "$(SHELL=/bin/sh lesspipe)"
+
+# --- Prompt -------------------------------------------------------------------
+# Terminal title: user@host: dir
+autoload -Uz add-zsh-hook
+_set_title() { print -Pn '\e]0;%n@%m: %~\a' }
+add-zsh-hook precmd _set_title
+
+PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%# '
+
+# --- Local overrides ----------------------------------------------------------
+[[ -r $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
+true

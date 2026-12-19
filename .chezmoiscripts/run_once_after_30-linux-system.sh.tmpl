@@ -1,0 +1,20 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+zsh_path=$(command -v zsh)
+if [ "$(getent passwd "$(id -un)" | cut -d: -f7)" != "$zsh_path" ]; then
+  sudo chsh -s "$zsh_path" "$(id -un)"
+  echo "Login shell is now zsh. Open a new terminal to use it."
+fi
+
+if systemctl --user cat ssh-agent.socket >/dev/null 2>&1; then
+  systemctl --user enable --now ssh-agent.socket
+fi
+
+# Keep Windows programs out of PATH on WSL.
+if grep -qi microsoft /proc/version && ! grep -qs '^\[interop\]' /etc/wsl.conf; then
+  printf '\n[interop]\nappendWindowsPath = false\n' | sudo tee -a /etc/wsl.conf >/dev/null
+  echo "Updated /etc/wsl.conf. Run 'wsl --shutdown' in PowerShell to load it."
+fi
+{{- end }}

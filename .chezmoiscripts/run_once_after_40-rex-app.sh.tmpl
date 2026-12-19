@@ -1,0 +1,21 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Rex app, used to reach the dev PC. It is not in Homebrew: `brew install rex`
+# is an unrelated tool.
+set -euo pipefail
+
+[ -d /Applications/Rex.app ] && exit 0
+
+tmp=$(mktemp -d)
+cleanup() {
+  hdiutil detach -quiet "$tmp/mnt" 2>/dev/null || true
+  rm -rf "$tmp/rex.dmg"
+}
+trap cleanup EXIT
+
+curl -fsSL -o "$tmp/rex.dmg" https://blob.superlogical.com/download/rex-app/stable/latest.dmg
+hdiutil attach -quiet -nobrowse -readonly -mountpoint "$tmp/mnt" "$tmp/rex.dmg"
+codesign --verify --deep --strict "$tmp/mnt/Rex.app"
+ditto "$tmp/mnt/Rex.app" /Applications/Rex.app
+echo "Installed Rex. Open it once to finish its setup."
+{{- end }}
