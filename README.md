@@ -29,6 +29,13 @@ gh auth login    # choose SSH and upload the key
 git -C ~/projects/dotfiles remote set-url origin git@github.com:MateuszLeo/dotfiles.git
 ```
 
+**Mac only**: to use a dev instance that runs on the PC, open Rex once, then add the PC's
+Rex address (`rex server status` there prints it) to `~/.zshrc.local`:
+
+```sh
+export DEV_REMOTE_SERVER=https://<pc>.<tailnet>.ts.net
+```
+
 ## Day to day
 
 | | |

@@ -25,6 +25,7 @@ path=(
   $HOME/bin(N/)
   $PNPM_HOME/bin(N/)
   $HOME/.local/share/fnm(N/)
+  "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"(N/)
   $path
 )
 
