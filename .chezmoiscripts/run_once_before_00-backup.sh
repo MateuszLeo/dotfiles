@@ -3,8 +3,7 @@
 set -euo pipefail
 
 backup="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-for f in .zshrc .gitconfig .config/git/ignore .config/nvim .config/fish \
-  .config/ghostty .config/aerospace; do
+for f in .zshrc .gitconfig .config/git/ignore; do
   if [ -e "$HOME/$f" ]; then
     mkdir -p "$backup/$(dirname "$f")"
     cp -RL "$HOME/$f" "$backup/$f"

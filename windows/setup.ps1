@@ -19,7 +19,6 @@ wsl --install -d Ubuntu --no-launch
 
 $packages = @(
     'Microsoft.WindowsTerminal'
-    'DEVCOM.JetBrainsMonoNerdFont'
     'Docker.DockerDesktop'
 )
 foreach ($id in $packages) {

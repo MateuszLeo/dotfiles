@@ -15,12 +15,6 @@ for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
 done
 brew bundle --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}
 {{- else if eq .chezmoi.os "linux" -}}
-packages=(
-  zsh starship fzf ripgrep tmux neovim lazygit
-  git gh curl unzip build-essential python3
-  wl-clipboard      # neovim <-> Windows clipboard, through WSLg
-  libnss-myhostname # resolves *.localhost
-)
 sudo apt-get update
-sudo apt-get install -y "${packages[@]}"
+sudo apt-get install -y zsh vim tmux git gh curl unzip build-essential python3
 {{- end }}

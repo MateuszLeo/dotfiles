@@ -1,8 +1,5 @@
 [user]
-        name = Mateusz Leo
-        email = leo.mateusz@gmail.com
-[core]
-        editor = nvim
-
+	name = Mateusz Leo
+	email = leo.mateusz@gmail.com
 [fetch]
 	prune = true

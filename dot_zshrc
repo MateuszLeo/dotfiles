@@ -14,7 +14,6 @@ unset brew
 
 if [[ $OSTYPE == darwin* ]]; then
   export PNPM_HOME="$HOME/Library/pnpm"
-  export LANG=en_GB.UTF-8
   export CLICOLOR=1
 else
   export PNPM_HOME="$HOME/.local/share/pnpm"
@@ -26,19 +25,14 @@ path=(
   $HOME/bin(N/)
   $PNPM_HOME/bin(N/)
   $HOME/.local/share/fnm(N/)
-  $HOME/.volta/bin(N/)
   $path
 )
 
 (( $+commands[fnm] )) && eval "$(fnm env --shell zsh)"
 
 # --- Environment --------------------------------------------------------------
-if (( $+commands[nvim] )); then
-  export EDITOR=nvim
-else
-  export EDITOR=vi
-fi
-export VISUAL=$EDITOR
+export EDITOR=vi
+export VISUAL=vi
 
 # systemd's ssh-agent. Leaves macOS's own agent and forwarded agents alone.
 if [[ -z $SSH_AUTH_SOCK && -S $XDG_RUNTIME_DIR/openssh_agent ]]; then
@@ -65,8 +59,6 @@ autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
-(( $+commands[fzf] )) && source <(fzf --zsh)
-
 # --- Aliases ------------------------------------------------------------------
 if (( $+commands[dircolors] )); then
   eval "$(dircolors -b)"
@@ -85,11 +77,7 @@ autoload -Uz add-zsh-hook
 _set_title() { print -Pn '\e]0;%n@%m: %~\a' }
 add-zsh-hook precmd _set_title
 
-if (( $+commands[starship] )); then
-  eval "$(starship init zsh)"
-else
-  PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%# '
-fi
+PROMPT='%B%F{green}%n@%m%f%b:%B%F{blue}%~%f%b%# '
 
 # --- Local overrides ----------------------------------------------------------
 [[ -r $HOME/.zshrc.local ]] && source $HOME/.zshrc.local

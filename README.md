@@ -10,7 +10,6 @@ macOS and Ubuntu on WSL, managed with [chezmoi](https://www.chezmoi.io).
 irm https://raw.githubusercontent.com/MateuszLeo/dotfiles/main/windows/setup.ps1 | iex
 ```
 
-In Windows Terminal, set the Ubuntu profile's font to *JetBrainsMono Nerd Font*.
 In Docker Desktop, turn on WSL integration for Ubuntu.
 
 **Ubuntu or macOS** (on a Mac, `git` first offers to install the Command Line Tools):
